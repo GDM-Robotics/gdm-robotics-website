@@ -191,12 +191,11 @@ section{scroll-margin-top:100px}
 (function () {
 var header = document.querySelector(".site-header");
 if (!header) return;
-var last = window.scrollY;
-window.addEventListener("scroll", function () {
-var y = window.scrollY;
-header.classList.toggle("is-hidden", y > 80 && y > last);
-last = y;
-}, { passive: true });
+function update() {
+header.classList.toggle("is-hidden", window.scrollY > 80);
+}
+update();
+window.addEventListener("scroll", update, { passive: true });
 })();
 (function () {
 var video = document.getElementById("demo-video");
