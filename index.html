@@ -54,12 +54,9 @@ section{scroll-margin-top:100px}
 .btn-ghost{border:1px solid var(--line-strong);color:var(--text)}
 .btn-ghost:hover{border-color:var(--text-2)}
 .site-header{position:fixed;top:12px;left:0;right:0;z-index:10;padding:0 clamp(12px,3vw,24px)}
-.nav{max-width:1328px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px 24px;padding:10px 12px 10px 20px;background:rgba(238,241,246,.68);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(175,181,189,.55);border-radius:3px;color:#171b20}
+.nav{max-width:1328px;margin:0 auto;display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;gap:8px 24px;padding:10px 12px 10px 20px;background:rgba(238,241,246,.68);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(175,181,189,.55);border-radius:3px;color:#171b20}
 .nav-logo{justify-self:start;display:flex;align-items:center;min-height:44px}
 .nav-logo img{height:22px;width:auto;display:block}
-.nav-links{justify-self:center;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px}
-.nav-links a{color:#565b63;padding:14px 0}
-.nav-links a:hover{color:#171b20}
 .nav-actions{justify-self:end;display:flex;align-items:center;gap:8px}
 .nav-actions .btn{min-height:44px;padding:0 18px;font-size:15px}
 .nav-actions .btn-ghost{border-color:#afb5bd;color:#171b20}
@@ -101,7 +98,6 @@ section{scroll-margin-top:100px}
 .nav{grid-template-columns:auto auto;justify-content:space-between;gap:4px 12px;padding:8px 8px 8px 14px}
 .nav-logo img{height:18px}
 .nav-actions .btn{padding:0 14px}
-.nav-links{grid-column:1/-1;order:3}
 .hero-copy{padding-top:170px}
 .display{font-size:56px}
 .statement{font-size:32px}
@@ -116,10 +112,6 @@ section{scroll-margin-top:100px}
 <header class="site-header">
 <div class="nav">
 <a href="#home" class="nav-logo" aria-label="GDM Robotics home"><img src="/assets/gdm-lockup-black.svg" alt="GDM Robotics"></a>
-<nav class="nav-links label" aria-label="Sections">
-<a href="#home">Home</a>
-<a href="#demo">Demo</a>
-</nav>
 <div class="nav-actions">
 <a href="#about" class="btn btn-ghost">About us</a>
 <a href="#contact" class="btn btn-primary">Contact</a>
