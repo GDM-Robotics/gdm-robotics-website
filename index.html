@@ -69,12 +69,12 @@ section{scroll-margin-top:100px}
 .hero-shade{background:linear-gradient(to top,rgba(16,18,22,.88) 0%,rgba(16,18,22,.45) 50%,rgba(16,18,22,.2) 100%)}
 .hero-copy{align-self:end;position:relative;z-index:1;padding:120px var(--gutter) clamp(40px,6vw,72px)}
 .hero-stack{max-width:720px;display:flex;flex-direction:column;gap:32px}
-.demo{padding:112px var(--gutter);border-top:1px solid var(--line)}
-.demo .wrap{display:flex;flex-direction:column;gap:32px}
-.demo-head{display:flex;flex-direction:column;gap:24px;max-width:880px}
-.demo figure{margin:0;display:flex;flex-direction:column;gap:12px}
-.demo-labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));color:var(--text-2)}
-.demo video{width:100%;aspect-ratio:1920/540;display:block;background:#000}
+.simulation{padding:112px var(--gutter);border-top:1px solid var(--line)}
+.simulation .wrap{display:flex;flex-direction:column;gap:32px}
+.simulation-head{display:flex;flex-direction:column;gap:24px;max-width:880px}
+.simulation figure{margin:0;display:flex;flex-direction:column;gap:12px}
+.simulation-labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));color:var(--text-2)}
+.simulation video{width:100%;aspect-ratio:1920/540;display:block;background:#000}
 .contact{padding:144px var(--gutter);border-top:1px solid var(--line)}
 .contact .wrap{display:flex;flex-wrap:wrap;gap:56px 64px;align-items:flex-start}
 .contact-main{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:24px}
@@ -127,22 +127,22 @@ section{scroll-margin-top:100px}
 <div class="hero-stack">
 <h1 class="display">Meet<br>ZIMBA</h1>
 <p class="lede">ZIMBA navigates on a camera and a few range sensors. Point at a destination and it flies there on its own, indoors and through narrow spaces.</p>
-<div><a href="#demo" class="btn btn-ghost">Explore</a></div>
+<div><a href="#simulation" class="btn btn-ghost">Explore</a></div>
 </div>
 </div>
 </div>
 </section>
 
-<section id="demo" class="demo">
+<section id="simulation" class="simulation">
 <div class="wrap">
-<div class="demo-head">
+<div class="simulation-head">
 <h2 class="statement">No training required.</h2>
 <p class="lede">On the left, a first-time pilot struggles to fly by hand. On the right, the same pilot flies with ease, with ZIMBA doing the work.</p>
 </div>
 <figure>
-<div class="demo-labels label"><span>Manual</span><span>With ZIMBA</span></div>
-<video id="demo-video" muted loop playsinline disablepictureinpicture preload="none" poster="/assets/demo-poster.webp" aria-label="Side by side: a first-time pilot flying by hand on the left, and the same pilot flying with ZIMBA on the right">
-<source src="/assets/demo.mp4" type="video/mp4">
+<div class="simulation-labels label"><span>Manual</span><span>With ZIMBA</span></div>
+<video id="simulation-video" muted loop playsinline disablepictureinpicture preload="none" poster="/assets/simulation-poster.webp" aria-label="Side by side: a first-time pilot flying by hand on the left, and the same pilot flying with ZIMBA on the right">
+<source src="/assets/simulation.mp4" type="video/mp4">
 </video>
 </figure>
 </div>
@@ -202,7 +202,7 @@ update();
 window.addEventListener("scroll", update, { passive: true });
 })();
 (function () {
-var video = document.getElementById("demo-video");
+var video = document.getElementById("simulation-video");
 if (!video || !("IntersectionObserver" in window)) return;
 new IntersectionObserver(function (entries) {
 entries.forEach(function (entry) {
