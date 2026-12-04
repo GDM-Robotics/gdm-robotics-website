@@ -53,13 +53,14 @@ section{scroll-margin-top:100px}
 .btn-primary:hover{background:var(--accent-hover)}
 .btn-ghost{border:1px solid var(--line-strong);color:var(--text)}
 .btn-ghost:hover{border-color:var(--text-2)}
-.site-header{position:fixed;top:12px;left:0;right:0;z-index:10;padding:0 clamp(12px,3vw,24px)}
-.nav{max-width:1328px;margin:0 auto;display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;gap:8px 24px;padding:10px 12px 10px 20px;background:rgba(238,241,246,.68);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(175,181,189,.55);border-radius:3px;color:#171b20}
+.site-header{position:fixed;top:0;left:0;right:0;z-index:10;padding:0 var(--gutter);background:linear-gradient(to bottom,rgba(0,0,0,.8) 0%,rgba(0,0,0,.45) 55%,rgba(0,0,0,0) 100%)}
+.nav{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;gap:8px 24px;padding:20px 0 40px;color:#fff}
 .nav-logo{justify-self:start;display:flex;align-items:center;min-height:44px}
 .nav-logo img{height:22px;width:auto;display:block}
 .nav-actions{justify-self:end;display:flex;align-items:center;gap:8px}
 .nav-actions .btn{min-height:44px;padding:0 18px;font-size:15px}
-.nav-actions .btn-ghost{border-color:#afb5bd;color:#171b20}
+.nav-actions .btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.nav-actions .btn-ghost:hover{border-color:#fff}
 .hero{display:grid;background:#101216}
 .hero>*{grid-area:1/1}
 .hero video{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
@@ -95,7 +96,7 @@ section{scroll-margin-top:100px}
 .social a{color:var(--accent);border-bottom:1px solid var(--accent)}
 .social a:hover{color:var(--accent-hover);border-color:var(--accent-hover)}
 @media (max-width:720px){
-.nav{grid-template-columns:auto auto;justify-content:space-between;gap:4px 12px;padding:8px 8px 8px 14px}
+.nav{grid-template-columns:auto auto;justify-content:space-between;gap:4px 12px;padding:14px 0 32px}
 .nav-logo img{height:18px}
 .nav-actions .btn{padding:0 14px}
 .hero-copy{padding-top:170px}
@@ -111,7 +112,7 @@ section{scroll-margin-top:100px}
 
 <header class="site-header">
 <div class="nav">
-<a href="#home" class="nav-logo" aria-label="GDM Robotics home"><img src="/assets/gdm-lockup-black.svg" alt="GDM Robotics"></a>
+<a href="#home" class="nav-logo" aria-label="GDM Robotics home"><img src="/assets/gdm-lockup-white.svg" alt="GDM Robotics"></a>
 <div class="nav-actions">
 <a href="#about" class="btn btn-ghost">About us</a>
 <a href="#contact" class="btn btn-primary">Contact</a>
