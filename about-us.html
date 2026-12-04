@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About us | GDM Robotics</title>
+<meta name="description" content="About GDM Robotics, the company behind ZIMBA.">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#eef1f6;
+--text:#171b20;
+--text-2:#565b63;
+--text-3:#686e76;
+--line:#d0d5dd;
+--line-strong:#afb5bd;
+--accent:#5274b2;
+--accent-hover:#44629a;
+--font:"Archivo","Helvetica Neue",Arial,sans-serif;
+--gutter:clamp(20px,5vw,72px);
+color-scheme:light;
+}
+.dark{
+color:var(--text);
+--text:#e6e9ed;
+--text-2:#abb2bb;
+--text-3:#7e8794;
+--line:#3a4047;
+--line-strong:#555c66;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
+section{scroll-margin-top:100px}
+.wrap{max-width:1280px;margin:0 auto}
+.label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;line-height:1.2}
+.display{font-size:76px;line-height:1.02;letter-spacing:-.02em;font-weight:600;text-wrap:balance;max-width:18em}
+.statement{font-size:40px;line-height:1.08;letter-spacing:-.015em;font-weight:500;text-wrap:balance;max-width:18em}
+.lede{font-size:19px;line-height:1.5;color:var(--text-2);max-width:34em;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;font-weight:500;font-size:16px;border-radius:2px;white-space:nowrap;transition:background-color 120ms,border-color 120ms}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-ghost{border:1px solid var(--line-strong);color:var(--text)}
+.btn-ghost:hover{border-color:var(--text-2)}
+.site-header{position:fixed;top:0;left:0;right:0;z-index:10;padding:0 var(--gutter);background:linear-gradient(to bottom,rgba(0,0,0,.8) 0%,rgba(0,0,0,.45) 55%,rgba(0,0,0,0) 100%);transition:opacity 400ms ease,visibility 400ms ease}
+.site-header.is-hidden{opacity:0;visibility:hidden}
+.nav{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;gap:8px 24px;padding:20px 0 40px;color:#fff}
+.nav-logo{justify-self:start;display:flex;align-items:center;min-height:44px}
+.nav-logo img{height:22px;width:auto;display:block}
+.nav-actions{justify-self:end;display:flex;align-items:center;gap:8px}
+.nav-actions .btn{min-height:44px;padding:0 18px;font-size:15px}
+.nav-actions .btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.nav-actions .btn-ghost:hover{border-color:#fff}
+.intro{background:#101216;padding:200px var(--gutter) 96px}
+.hero{display:grid;background:#101216}
+.hero>*{grid-area:1/1}
+.hero video{display:block;width:100%;height:100%;aspect-ratio:16/9;max-height:100vh;max-height:100svh;object-fit:cover}
+.hero-shade{background:linear-gradient(to top,rgba(16,18,22,.88) 0%,rgba(16,18,22,.45) 50%,rgba(16,18,22,.2) 100%)}
+.hero-copy{align-self:end;position:relative;z-index:1;padding:120px var(--gutter) clamp(40px,6vw,72px)}
+.hero-stack{max-width:720px;display:flex;flex-direction:column;gap:32px}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 64px;margin:0}
+.specs div{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.specs dt{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-3)}
+.specs dd{margin:0;font-size:14px;letter-spacing:.04em}
+.demo{padding:112px var(--gutter);border-top:1px solid var(--line)}
+.demo .wrap{display:flex;flex-direction:column;gap:32px}
+.demo-head{display:flex;flex-direction:column;gap:24px;max-width:880px}
+.eyebrow{display:flex;align-items:baseline;gap:12px;color:var(--text-2)}
+.eyebrow span+span{color:var(--text-3)}
+.demo figure{margin:0;display:flex;flex-direction:column;gap:12px}
+.demo-labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));color:var(--text-2)}
+.demo video{width:100%;aspect-ratio:1920/540;display:block;background:#000}
+.contact{padding:144px var(--gutter);border-top:1px solid var(--line)}
+.contact .wrap{display:flex;flex-wrap:wrap;gap:56px 64px;align-items:flex-start}
+.contact-main{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.contact-main .btn{align-self:flex-start;padding:0 28px;margin-top:8px}
+.contact-side{flex:1 1 420px;min-width:0}
+.contact-row{display:flex;flex-direction:column;gap:8px;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.contact-row .label{color:var(--text-3)}
+.contact-email{align-self:flex-start;font-size:28px;font-weight:500;letter-spacing:-.015em;line-height:1.12;border-bottom:1px solid var(--line-strong);padding:6px 0}
+.contact-email:hover{color:var(--accent);border-color:var(--accent)}
+.site-footer{padding:40px var(--gutter);border-top:1px solid var(--line)}
+.site-footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.site-footer img{height:18px;width:auto;display:block}
+.site-footer .label{color:var(--text-3)}
+.social{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px}
+.social a{color:var(--accent);border-bottom:1px solid var(--accent)}
+.social a:hover{color:var(--accent-hover);border-color:var(--accent-hover)}
+@media (max-width:720px){
+.nav{grid-template-columns:auto auto;justify-content:space-between;gap:4px 12px;padding:14px 0 32px}
+.nav-logo img{height:18px}
+.nav-actions .btn{padding:0 14px}
+.hero-copy{padding-top:170px}
+.intro{padding:150px var(--gutter) 64px}
+.display{font-size:56px}
+.statement{font-size:32px}
+.specs{gap:16px 24px}
+.contact-email{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.site-header{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+<div class="nav">
+<a href="/" class="nav-logo" aria-label="GDM Robotics home"><img src="/assets/gdm-lockup-white.svg" alt="GDM Robotics"></a>
+<div class="nav-actions">
+<a href="/about-us" class="btn btn-ghost">About us</a>
+<a href="#contact" class="btn btn-primary">Contact</a>
+</div>
+</div>
+</header>
+
+<main>
+<section class="intro dark">
+<div class="wrap">
+<h1 class="display">About us.</h1>
+</div>
+</section>
+
+<section id="contact" class="contact">
+<div class="wrap">
+<div class="contact-main">
+<h2 class="display">Get in touch.</h2>
+<p class="lede">Partnerships, field trials and press. Write to us and we will get back to you.</p>
+</div>
+<div class="contact-side">
+<div class="contact-row">
+<span class="label">Email</span>
+<a href="mailto:info@gdmrobotics.com" class="contact-email">info@gdmrobotics.com</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+<div class="wrap">
+<img src="/assets/gdm-lockup-black.svg" alt="GDM Robotics">
+<span class="label">© 2026 GDM Robotics</span>
+<nav class="social" aria-label="Social media">
+<a href="https://www.linkedin.com/company/gdm-robotics/">LinkedIn</a>
+<a href="https://www.instagram.com/gdmrobotics/">Instagram</a>
+<a href="https://x.com/gdmrobotics">X</a>
+</nav>
+</div>
+</footer>
+
+<script>
+(function () {
+document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+link.addEventListener("click", function (event) {
+var target = document.querySelector(link.getAttribute("href"));
+if (!target) return;
+event.preventDefault();
+target.scrollIntoView();
+});
+});
+})();
+(function () {
+var header = document.querySelector(".site-header");
+if (!header) return;
+function update() {
+header.classList.toggle("is-hidden", window.scrollY > 80);
+}
+update();
+window.addEventListener("scroll", update, { passive: true });
+})();
+</script>
+</body>
+</html>
