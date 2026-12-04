@@ -113,9 +113,9 @@ section{scroll-margin-top:100px}
 
 <header class="site-header">
 <div class="nav">
-<a href="#home" class="nav-logo" aria-label="GDM Robotics home"><img src="/assets/gdm-lockup-white.svg" alt="GDM Robotics"></a>
+<a href="/" class="nav-logo" aria-label="GDM Robotics home"><img src="/assets/gdm-lockup-white.svg" alt="GDM Robotics"></a>
 <div class="nav-actions">
-<a href="#about" class="btn btn-ghost">About us</a>
+<a href="/about-us" class="btn btn-ghost">About us</a>
 <a href="#contact" class="btn btn-primary">Contact</a>
 </div>
 </div>
@@ -188,6 +188,22 @@ section{scroll-margin-top:100px}
 </footer>
 
 <script>
+(function () {
+document.querySelectorAll('a[href="/"], a[href^="#"]').forEach(function (link) {
+link.addEventListener("click", function (event) {
+var href = link.getAttribute("href");
+if (href === "/") {
+event.preventDefault();
+window.scrollTo({ top: 0 });
+return;
+}
+var target = document.querySelector(href);
+if (!target) return;
+event.preventDefault();
+target.scrollIntoView();
+});
+});
+})();
 (function () {
 var header = document.querySelector(".site-header");
 if (!header) return;
