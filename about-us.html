@@ -64,6 +64,7 @@ section{scroll-margin-top:100px}
 .hero{position:relative;display:flex;align-items:flex-end;min-height:100vh;min-height:100svh;overflow:hidden;background:#101216}
 .hero video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .hero.is-narrow video{width:133.334%;object-position:37.5% 50%}
+.hero.is-ready video{transition:width 600ms ease,object-position 600ms ease}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(16,18,22,.88) 0%,rgba(16,18,22,.45) 50%,rgba(16,18,22,.2) 100%)}
 .hero-copy{position:relative;z-index:1;width:100%;padding:120px var(--gutter) clamp(40px,6vw,72px)}
 .hero-stack{max-width:720px;display:flex;flex-direction:column;gap:32px}
@@ -99,7 +100,7 @@ section{scroll-margin-top:100px}
 .statement{font-size:32px}
 .contact-email{font-size:22px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.site-header{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.site-header{transition:none}.hero.is-ready video{transition:none}}
 </style>
 </head>
 <body>
