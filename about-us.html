@@ -78,8 +78,8 @@ section{scroll-margin-top:100px}
 .demo figure{margin:0;display:flex;flex-direction:column;gap:12px}
 .demo-labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));color:var(--text-2)}
 .demo video{width:100%;aspect-ratio:1920/540;display:block;background:#000}
-.contact{padding:144px var(--gutter);border-top:1px solid var(--line)}
-.contact .wrap{display:flex;flex-wrap:wrap;gap:56px 64px;align-items:flex-start}
+.contact{min-height:100vh;min-height:100svh;scroll-margin-top:0;display:flex;align-items:center;padding:144px var(--gutter);border-top:1px solid var(--line)}
+.contact .wrap{width:100%;display:flex;flex-wrap:wrap;gap:56px 64px;align-items:flex-start}
 .contact-main{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:24px}
 .contact-main .btn{align-self:flex-start;padding:0 28px;margin-top:8px}
 .contact-side{flex:1 1 420px;min-width:0}
@@ -115,7 +115,7 @@ section{scroll-margin-top:100px}
 <a href="/" class="nav-logo" aria-label="GDM Robotics home"><img src="/assets/gdm-lockup-white.svg" alt="GDM Robotics"></a>
 <div class="nav-actions">
 <a href="/about-us" class="btn btn-ghost">About us</a>
-<a href="/" class="btn btn-primary" data-scroll-target="contact">Contact</a>
+<a href="#contact" class="btn btn-primary">Contact</a>
 </div>
 </div>
 </header>
@@ -156,13 +156,6 @@ section{scroll-margin-top:100px}
 </footer>
 
 <script>
-(function () {
-document.querySelectorAll("[data-scroll-target]").forEach(function (link) {
-link.addEventListener("click", function () {
-try { sessionStorage.setItem("scrollTarget", link.getAttribute("data-scroll-target")); } catch (error) {}
-});
-});
-})();
 (function () {
 document.querySelectorAll('a[href^="#"]').forEach(function (link) {
 link.addEventListener("click", function (event) {
