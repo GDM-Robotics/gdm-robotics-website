@@ -115,7 +115,7 @@ section{scroll-margin-top:100px}
 <a href="/" class="nav-logo" aria-label="GDM Robotics home"><img src="/assets/gdm-lockup-white.svg" alt="GDM Robotics"></a>
 <div class="nav-actions">
 <a href="/about-us" class="btn btn-ghost">About us</a>
-<a href="#contact" class="btn btn-primary">Contact</a>
+<a href="/" class="btn btn-primary" data-scroll-target="contact">Contact</a>
 </div>
 </div>
 </header>
@@ -156,6 +156,13 @@ section{scroll-margin-top:100px}
 </footer>
 
 <script>
+(function () {
+document.querySelectorAll("[data-scroll-target]").forEach(function (link) {
+link.addEventListener("click", function () {
+try { sessionStorage.setItem("scrollTarget", link.getAttribute("data-scroll-target")); } catch (error) {}
+});
+});
+})();
 (function () {
 document.querySelectorAll('a[href^="#"]').forEach(function (link) {
 link.addEventListener("click", function (event) {

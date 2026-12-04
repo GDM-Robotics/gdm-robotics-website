@@ -189,6 +189,16 @@ section{scroll-margin-top:100px}
 
 <script>
 (function () {
+var id = null;
+try {
+id = sessionStorage.getItem("scrollTarget");
+sessionStorage.removeItem("scrollTarget");
+} catch (error) {}
+if (!id) return;
+var target = document.getElementById(id);
+if (target) target.scrollIntoView({ behavior: "instant" });
+})();
+(function () {
 document.querySelectorAll('a[href="/"], a[href^="#"]').forEach(function (link) {
 link.addEventListener("click", function (event) {
 var href = link.getAttribute("href");
