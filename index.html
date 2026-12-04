@@ -53,7 +53,8 @@ section{scroll-margin-top:100px}
 .btn-primary:hover{background:var(--accent-hover)}
 .btn-ghost{border:1px solid var(--line-strong);color:var(--text)}
 .btn-ghost:hover{border-color:var(--text-2)}
-.site-header{position:fixed;top:0;left:0;right:0;z-index:10;padding:0 var(--gutter);background:linear-gradient(to bottom,rgba(0,0,0,.8) 0%,rgba(0,0,0,.45) 55%,rgba(0,0,0,0) 100%)}
+.site-header{position:fixed;top:0;left:0;right:0;z-index:10;padding:0 var(--gutter);background:linear-gradient(to bottom,rgba(0,0,0,.8) 0%,rgba(0,0,0,.45) 55%,rgba(0,0,0,0) 100%);transition:opacity 400ms ease,visibility 400ms ease}
+.site-header.is-hidden{opacity:0;visibility:hidden}
 .nav{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;gap:8px 24px;padding:20px 0 40px;color:#fff}
 .nav-logo{justify-self:start;display:flex;align-items:center;min-height:44px}
 .nav-logo img{height:22px;width:auto;display:block}
@@ -105,7 +106,7 @@ section{scroll-margin-top:100px}
 .specs{gap:16px 24px}
 .contact-email{font-size:22px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.site-header{transition:none}}
 </style>
 </head>
 <body>
@@ -187,6 +188,16 @@ section{scroll-margin-top:100px}
 </footer>
 
 <script>
+(function () {
+var header = document.querySelector(".site-header");
+if (!header) return;
+var last = window.scrollY;
+window.addEventListener("scroll", function () {
+var y = window.scrollY;
+header.classList.toggle("is-hidden", y > 80 && y > last);
+last = y;
+}, { passive: true });
+})();
 (function () {
 var video = document.getElementById("demo-video");
 if (!video || !("IntersectionObserver" in window)) return;
