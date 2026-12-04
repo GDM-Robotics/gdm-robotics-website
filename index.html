@@ -65,6 +65,7 @@ section{scroll-margin-top:100px}
 .nav-actions .btn-ghost:hover{border-color:#fff}
 .hero{position:relative;display:flex;align-items:flex-end;min-height:100vh;min-height:100svh;overflow:hidden;background:#101216}
 .hero video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.hero.is-narrow video{width:133.334%;object-position:37.5% 50%}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(16,18,22,.88) 0%,rgba(16,18,22,.45) 50%,rgba(16,18,22,.2) 100%)}
 .hero-copy{position:relative;z-index:1;width:100%;padding:120px var(--gutter) clamp(40px,6vw,72px)}
 .hero-stack{max-width:720px;display:flex;flex-direction:column;gap:32px}
@@ -173,6 +174,16 @@ section{scroll-margin-top:100px}
 </footer>
 
 <script>
+(function () {
+var hero = document.querySelector(".hero");
+if (!hero) return;
+function fit() {
+hero.classList.toggle("is-narrow", hero.offsetWidth / hero.offsetHeight < 16 / 9);
+}
+fit();
+if ("ResizeObserver" in window) new ResizeObserver(fit).observe(hero);
+window.addEventListener("resize", fit);
+})();
 (function () {
 document.querySelectorAll('a[href="/"], a[href^="#"]').forEach(function (link) {
 link.addEventListener("click", function (event) {
