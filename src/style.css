@@ -102,7 +102,7 @@ button:focus-visible {
 .lede {
   max-width: 34em;
   color: var(--text-2);
-  font-size: 1.1875rem;
+  font-size: min(1.1875rem, 4.5svh);
   line-height: 1.5;
   text-wrap: pretty;
 }
@@ -273,7 +273,7 @@ button:focus-visible {
 .hero-stack {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: min(2rem, 5svh);
   max-width: 45rem;
 }
 
@@ -312,8 +312,9 @@ button:focus-visible {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem 0;
+  width: 100%;
   max-width: calc(55svh * 32 / 9);
-  margin: 0;
+  margin: 0 auto;
 }
 
 .comparison-label {
@@ -333,8 +334,8 @@ button:focus-visible {
   display: none;
 }
 
-/* Phones: the halves stacked. The video shows its left half, the canvas draws the right half. */
-@media (max-width: 45em) {
+/* Portrait phones: the halves stacked. The video shows its left half, the canvas draws the right half. */
+@media (max-width: 45em) and (orientation: portrait) {
   .comparison {
     grid-template-columns: 1fr;
   }
@@ -470,7 +471,7 @@ button:focus-visible {
 .not-found .wrap {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: min(2rem, 5svh);
 }
 
 .not-found .btn {
