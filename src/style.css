@@ -308,25 +308,51 @@ button:focus-visible {
 }
 
 /* On very wide screens, keep the video short enough for the section to fit the screen. */
-.simulation figure {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 0;
   max-width: calc(55svh * 32 / 9);
   margin: 0;
 }
 
-.simulation-labels {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.comparison-label {
   color: var(--text-2);
 }
 
-.simulation video {
+.comparison video {
+  grid-row: 2;
+  grid-column: 1 / -1;
   display: block;
   width: 100%;
   aspect-ratio: 1920 / 540;
   background: #000;
+}
+
+.comparison canvas {
+  display: none;
+}
+
+/* Phones: the halves stacked. The video shows its left half, the canvas draws the right half. */
+@media (max-width: 45em) {
+  .comparison {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison video {
+    grid-row: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: 0 50%;
+    margin-bottom: 0.75rem;
+  }
+
+  .comparison canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #000;
+  }
 }
 
 /* Contact */

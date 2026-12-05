@@ -1,6 +1,7 @@
 const HIDE_AFTER_PX = 80;
 const VIDEO_ASPECT = 16 / 9;
 const VISIBLE_THRESHOLD = 0.4;
+const STACKED_QUERY = "(max-width: 45em)";
 
 function initHeader() {
   const header = document.querySelector(".site-header");
@@ -67,6 +68,40 @@ function initSimulation() {
   );
 
   observer.observe(video);
+  initRightHalf(video);
+}
+
+// Phones stack the comparison: copy the right half of every video frame onto the canvas.
+function initRightHalf(video) {
+  const canvas = document.getElementById("simulation-right-half");
+  if (!canvas) return;
+
+  const context = canvas.getContext("2d");
+  const stacked = window.matchMedia(STACKED_QUERY);
+  const poster = new Image();
+
+  const draw = (source, width, height) => {
+    context.drawImage(source, width / 2, 0, width / 2, height, 0, 0, canvas.width, canvas.height);
+  };
+
+  const drawCurrent = () => {
+    if (!stacked.matches) return;
+    if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+      draw(video, video.videoWidth, video.videoHeight);
+    } else if (poster.complete && poster.naturalWidth) {
+      draw(poster, poster.naturalWidth, poster.naturalHeight);
+    }
+  };
+
+  const onFrame = () => {
+    drawCurrent();
+    video.requestVideoFrameCallback(onFrame);
+  };
+
+  poster.addEventListener("load", drawCurrent);
+  poster.src = video.poster;
+  stacked.addEventListener("change", drawCurrent);
+  if ("requestVideoFrameCallback" in video) video.requestVideoFrameCallback(onFrame);
 }
 
 initHeader();

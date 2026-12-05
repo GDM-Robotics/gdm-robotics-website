@@ -3,7 +3,7 @@
   <head>
     {{> head path="/"}}
 
-    <link rel="preload" as="image" href="/images/shelter-poster.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/src/assets/shelter-poster.webp" fetchpriority="high" />
 
     <script type="application/ld+json">
       {
@@ -41,10 +41,10 @@
           playsinline
           disablepictureinpicture
           preload="auto"
-          poster="/images/shelter-poster.webp"
+          poster="/src/assets/shelter-poster.webp"
           aria-hidden="true"
         >
-          <source src="/videos/shelter.mp4" type="video/mp4" />
+          <source src="/src/assets/shelter.mp4" type="video/mp4" />
         </video>
         <div class="hero-shade" aria-hidden="true"></div>
         <div class="hero-copy">
@@ -66,12 +66,12 @@
           <div class="simulation-head">
             <h2 class="statement">No training required.</h2>
             <p class="lede">
-              On the left, a first-time pilot struggles to fly by hand. On the right, the same pilot
-              flies with ease, with ZIMBA doing the work.
+              First, a first-time pilot struggles to fly by hand. Then the same pilot flies with
+              ease, with ZIMBA doing the work.
             </p>
           </div>
-          <figure>
-            <div class="simulation-labels label"><span>Manual</span><span>With ZIMBA</span></div>
+          <figure class="comparison">
+            <span class="comparison-label label">Manual</span>
             <video
               id="simulation-video"
               muted
@@ -79,11 +79,13 @@
               playsinline
               disablepictureinpicture
               preload="none"
-              poster="/images/simulation-poster.webp"
+              poster="/src/assets/simulation-poster.webp"
               aria-label="Side by side: a first-time pilot flying by hand on the left, and the same pilot flying with ZIMBA on the right"
             >
-              <source src="/videos/simulation.mp4" type="video/mp4" />
+              <source src="/src/assets/simulation.mp4" type="video/mp4" />
             </video>
+            <span class="comparison-label label">With ZIMBA</span>
+            <canvas id="simulation-right-half" width="960" height="540" aria-hidden="true"></canvas>
           </figure>
         </div>
       </section>
