@@ -1,3 +1,5 @@
+@import "@fontsource-variable/archivo/wght.css";
+
 :root {
   --bg: #eef1f6;
   --text: #171b20;
@@ -6,8 +8,9 @@
   --line: #d0d5dd;
   --line-strong: #afb5bd;
   --accent: #5274b2;
-  --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --gutter: clamp(20px, 5vw, 72px);
+  --font: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --footer-height: min(6.25rem, 20svh);
   color-scheme: light;
 }
 
@@ -28,7 +31,9 @@
   box-sizing: border-box;
 }
 
+/* 1rem is 16px up to a 1440px-wide window, then grows with it, so big screens show the same layout larger. */
 html {
+  font-size: clamp(1rem, 1.1111vw, 1.5rem);
   scroll-behavior: smooth;
   scrollbar-width: none;
 }
@@ -42,7 +47,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -65,17 +70,12 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-section {
-  scroll-margin-top: 100px;
-}
-
 .wrap {
-  max-width: 1280px;
-  margin: 0 auto;
+  width: 100%;
 }
 
 .label {
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 1.2;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -83,7 +83,7 @@ section {
 
 .display {
   max-width: 18em;
-  font-size: 76px;
+  font-size: min(4.75rem, 12svh);
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.02em;
@@ -92,7 +92,7 @@ section {
 
 .statement {
   max-width: 18em;
-  font-size: 40px;
+  font-size: min(2.5rem, 7svh);
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: -0.015em;
@@ -102,18 +102,18 @@ section {
 .lede {
   max-width: 34em;
   color: var(--text-2);
-  font-size: 19px;
+  font-size: 1.1875rem;
   line-height: 1.5;
   text-wrap: pretty;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   .display {
-    font-size: 56px;
+    font-size: min(3.5rem, 12svh);
   }
 
   .statement {
-    font-size: 32px;
+    font-size: min(2rem, 7svh);
   }
 }
 
@@ -128,10 +128,10 @@ section {
 .btn {
   display: inline-flex;
   align-items: center;
-  min-height: 48px;
-  padding: 0 24px;
+  min-height: 3rem;
+  padding: 0 1.5rem;
   border-radius: 2px;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 500;
   white-space: nowrap;
   transition:
@@ -174,35 +174,24 @@ section {
 }
 
 .nav {
-  display: grid;
-  grid-template-columns: auto auto;
+  display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px 24px;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 20px 0 40px;
+  gap: 1.5rem;
+  padding: 1.25rem 0 2.5rem;
   color: #fff;
 }
 
 .nav-logo {
   display: flex;
   align-items: center;
-  justify-self: start;
-  min-height: 44px;
+  min-height: 2.75rem;
 }
 
 .nav-logo img {
   display: block;
   width: auto;
-  height: 22px;
-}
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  justify-self: end;
-  gap: 8px;
+  height: 1.375rem;
 }
 
 .nav-actions .btn-ghost {
@@ -214,14 +203,14 @@ section {
   border-color: #abb2bb;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   .nav {
-    gap: 4px 12px;
-    padding: 14px 0 32px;
+    gap: 0.75rem;
+    padding: 0.875rem 0 2rem;
   }
 
   .nav-logo img {
-    height: 18px;
+    height: 1.125rem;
   }
 }
 
@@ -278,20 +267,14 @@ section {
   position: relative;
   z-index: 1;
   width: 100%;
-  padding: 120px var(--gutter) clamp(40px, 6vw, 72px);
+  padding: min(7.5rem, 22svh) var(--gutter) min(clamp(2.5rem, 6vw, 4.5rem), 8svh);
 }
 
 .hero-stack {
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  max-width: 720px;
-}
-
-@media (max-width: 720px) {
-  .hero-copy {
-    padding-top: 170px;
-  }
+  gap: 2rem;
+  max-width: 45rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -303,27 +286,33 @@ section {
 /* Simulation */
 
 .simulation {
-  padding: 112px var(--gutter);
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 1.5rem var(--gutter);
   border-top: 1px solid var(--line);
 }
 
 .simulation .wrap {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 2rem;
 }
 
 .simulation-head {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  max-width: 880px;
+  gap: 1.5rem;
+  max-width: 55rem;
 }
 
+/* On very wide screens, keep the video short enough for the section to fit the screen. */
 .simulation figure {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0.75rem;
+  max-width: calc(55svh * 32 / 9);
   margin: 0;
 }
 
@@ -343,35 +332,37 @@ section {
 /* Contact */
 
 .contact {
-  padding: 144px var(--gutter);
+  padding: 5rem var(--gutter);
   border-top: 1px solid var(--line);
 }
 
 .contact .wrap {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 56px 64px;
+  display: grid;
+  align-items: end;
+  gap: 2rem 4rem;
 }
 
 .contact-main {
   display: flex;
-  flex: 1 1 420px;
   flex-direction: column;
-  gap: 24px;
-  min-width: 0;
-}
-
-.contact-side {
-  flex: 1 1 420px;
-  min-width: 0;
+  gap: 1rem;
 }
 
 .contact-row {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 24px 0;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+@media (min-width: 60em) {
+  .contact .wrap {
+    grid-template-columns: 1fr auto;
+  }
+
+  .contact-row {
+    align-items: flex-end;
+  }
 }
 
 .contact-row .label {
@@ -379,9 +370,8 @@ section {
 }
 
 .contact-email {
-  align-self: flex-start;
-  padding: 6px 0;
-  font-size: 28px;
+  padding: 0.25rem 0;
+  font-size: 1.5rem;
   font-weight: 500;
   line-height: 1.12;
   letter-spacing: -0.015em;
@@ -391,16 +381,19 @@ section {
   color: var(--accent);
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   .contact-email {
-    font-size: 22px;
+    font-size: 1.25rem;
   }
 }
 
 /* Footer */
 
 .site-footer {
-  padding: 40px var(--gutter);
+  display: flex;
+  align-items: center;
+  min-height: var(--footer-height);
+  padding: 0 var(--gutter);
   border-top: 1px solid var(--line);
 }
 
@@ -409,7 +402,7 @@ section {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px 32px;
+  gap: 1rem 2rem;
 }
 
 .site-footer .label {
@@ -419,7 +412,7 @@ section {
 .social {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 1.25rem;
 }
 
 .social a {
@@ -433,8 +426,8 @@ section {
 
 .social svg {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 /* 404 */
@@ -442,17 +435,16 @@ section {
 .not-found {
   display: flex;
   align-items: flex-end;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: 120px var(--gutter) clamp(40px, 6vw, 72px);
+  min-height: calc(100vh - var(--footer-height));
+  min-height: calc(100svh - var(--footer-height));
+  padding: min(7.5rem, 22svh) var(--gutter) min(clamp(2.5rem, 6vw, 4.5rem), 8svh);
   background: #101216;
 }
 
 .not-found .wrap {
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  width: 100%;
+  gap: 2rem;
 }
 
 .not-found .btn {

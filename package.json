@@ -9,10 +9,14 @@
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.0"
+  },
   "devDependencies": {
     "prettier": "^3.10.2",
     "vite": "^8.4.1",
-    "vite-plugin-handlebars": "^2.0.3"
+    "vite-plugin-handlebars": "^2.0.3",
+    "vite-plugin-sitemap": "^0.11.0"
   },
   "prettier": {
     "printWidth": 100

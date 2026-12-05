@@ -1,0 +1,20 @@
+# GDM Robotics
+
+> We are building a new foundation for robotic autonomy.
+
+## ZIMBA
+
+ZIMBA navigates on a camera and a few range sensors. Point at a destination and it flies there on
+its own, indoors and through narrow spaces. No training required: a first-time pilot who struggles
+to fly by hand flies with ease when ZIMBA does the work.
+
+## Contact
+
+Partnerships, field trials and press: info@gdmrobotics.com
+
+## Links
+
+- [Website](https://gdmrobotics.com/)
+- [LinkedIn](https://www.linkedin.com/company/gdm-robotics/)
+- [Instagram](https://www.instagram.com/gdmrobotics/)
+- [X](https://x.com/gdmrobotics)
