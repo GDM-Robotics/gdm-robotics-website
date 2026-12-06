@@ -67,12 +67,12 @@
           <div class="simulation-head">
             <h2 class="statement">No training required.</h2>
             <p class="lede">
-              First, a first-time pilot struggles to fly by hand. Then the same pilot flies with
+              First, an untrained pilot struggles to fly by hand. Then the same pilot flies with
               ease, with ZIMBA doing the work.
             </p>
           </div>
           <figure class="comparison">
-            <span class="comparison-label label">Manual</span>
+            <span class="comparison-label label">Untrained pilot, manual</span>
             <video
               id="simulation-video"
               muted
@@ -81,11 +81,12 @@
               disablepictureinpicture
               preload="none"
               poster="/src/assets/simulation-poster.webp"
-              aria-label="Side by side: a first-time pilot flying by hand on the left, and the same pilot flying with ZIMBA on the right"
+              aria-label="Side by side: an untrained pilot flying by hand on the left, and the same pilot flying with ZIMBA on the right. ZIMBA reaches the destination in 15 seconds with no crashes; flying by hand, the pilot crashes eight times and is still stuck after 35 seconds."
             >
+              <source src="/src/assets/simulation.webm" type='video/webm; codecs="av01.0.05M.08"' />
               <source src="/src/assets/simulation.mp4" type="video/mp4" />
             </video>
-            <span class="comparison-label label">With ZIMBA</span>
+            <span class="comparison-label label">Same pilot, with ZIMBA</span>
             <canvas id="simulation-right-half" width="960" height="540" aria-hidden="true"></canvas>
           </figure>
         </div>
