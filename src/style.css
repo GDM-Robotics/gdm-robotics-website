@@ -307,10 +307,14 @@ button:focus-visible {
   max-width: 55rem;
 }
 
-/* On very wide screens, keep the video short enough for the section to fit the screen. */
+/* On very wide screens, keep the video short enough for the section to fit the screen.
+   Named areas pin every item, so an element a browser extension injects cannot displace them. */
 .comparison {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "label-left label-right"
+    "video video";
   gap: 0.75rem 0;
   width: 100%;
   max-width: calc(55svh * 32 / 9);
@@ -321,9 +325,16 @@ button:focus-visible {
   color: var(--text-2);
 }
 
+.comparison-label-left {
+  grid-area: label-left;
+}
+
+.comparison-label-right {
+  grid-area: label-right;
+}
+
 .comparison video {
-  grid-row: 2;
-  grid-column: 1 / -1;
+  grid-area: video;
   display: block;
   width: 100%;
   aspect-ratio: 1920 / 540;
@@ -331,17 +342,22 @@ button:focus-visible {
 }
 
 .comparison canvas {
+  grid-area: right-half;
   display: none;
 }
 
 /* Portrait phones: the halves stacked. The video shows its left half, the canvas draws the right half. */
 @media (max-width: 45em) and (orientation: portrait) {
   .comparison {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "label-left"
+      "video"
+      "label-right"
+      "right-half";
   }
 
   .comparison video {
-    grid-row: auto;
     aspect-ratio: 16 / 9;
     object-fit: cover;
     object-position: 0 50%;
