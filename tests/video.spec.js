@@ -17,7 +17,7 @@ test.describe("videos", () => {
 
     const result = await playback(page, HERO);
     testInfo.annotations.push({ type: "hero source", description: result.source });
-    expect(result.error, result.error).toBeNull();
+    expect(result.error, `${result.error} (${result.source})`).toBeNull();
     expect(result.advanced).toBe(true);
 
     const hero = await page.locator(".hero").boundingBox();
@@ -37,7 +37,7 @@ test.describe("videos", () => {
 
     const result = await playback(page, SIMULATION);
     testInfo.annotations.push({ type: "comparison source", description: result.source });
-    expect(result.error, result.error).toBeNull();
+    expect(result.error, `${result.error} (${result.source})`).toBeNull();
     expect(result.advanced).toBe(true);
 
     await testInfo.attach("comparison", {
@@ -56,4 +56,28 @@ test.describe("videos", () => {
     if (av1) expect(chosen).toContain("-av1");
     else expect(chosen).not.toContain("-av1");
   });
+});
+
+test("a source that fails to decode falls through to the next one", async ({ page }) => {
+  await page.route(/-av1[^/]*\.mp4$/, async (route) => {
+    const body = await (await route.fetch()).body();
+    const start = body.indexOf("mdat") + 1000;
+    for (let i = start; i < body.length; i++) body[i] = (i * 2654435761) >>> 24;
+    await route.fulfill({ body, contentType: "video/mp4" });
+  });
+  await page.goto("/");
+
+  const support = await page.evaluate(() => {
+    const video = document.createElement("video");
+    return {
+      av1: video.canPlayType('video/mp4; codecs="av01.0.08M.08"') !== "",
+      h264: video.canPlayType('video/mp4; codecs="avc1.640028"') !== "",
+    };
+  });
+  test.skip(!support.av1 || !support.h264, "needs a browser that takes AV1 and decodes H.264");
+
+  const result = await playback(page, HERO);
+  expect(result.error, `${result.error} (${result.source})`).toBeNull();
+  expect(result.advanced).toBe(true);
+  expect(result.source).not.toContain("-av1");
 });

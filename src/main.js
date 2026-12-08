@@ -102,6 +102,24 @@ function initRightHalf(video) {
   if ("requestVideoFrameCallback" in video) video.requestVideoFrameCallback(onFrame);
 }
 
+// A browser can accept a source and then fail to decode it (WebKit offering AV1 without a
+// decoder); drop the failed source so the next one plays.
+function initSourceFallback() {
+  document.querySelectorAll("video").forEach((video) => {
+    const fallBack = () => {
+      const failed = [...video.querySelectorAll("source")].find((s) => s.src === video.currentSrc);
+      if (!failed?.nextElementSibling) return;
+      const resume = video.autoplay || !video.paused;
+      failed.remove();
+      video.load();
+      if (resume) video.play().catch(() => {});
+    };
+    video.addEventListener("error", fallBack);
+    if (video.error) fallBack();
+  });
+}
+
+initSourceFallback();
 initHeader();
 initHero();
 initScrollLinks();

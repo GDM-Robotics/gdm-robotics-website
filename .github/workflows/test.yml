@@ -49,16 +49,18 @@ jobs:
       - name: Playwright WebKit (Apple media stack)
         run: npx playwright test --project=webkit --project=iphone
       - name: Serve the production build
+        if: ${{ !cancelled() }}
         run: |
           npm run build
           npx vite preview --host 127.0.0.1 --port 4173 --strictPort &
           npx --yes wait-on@8 --timeout 60000 http://127.0.0.1:4173
       - name: Real Safari
+        if: ${{ !cancelled() }}
         run: |
           sudo safaridriver --enable
           node tests/safari.mjs
       - name: Mobile Safari in the iOS Simulator
-        if: matrix.runner == 'macos-latest'
+        if: ${{ !cancelled() && matrix.runner == 'macos-latest' }}
         run: bash tests/ios-simulator.sh
       - uses: actions/upload-artifact@v7
         if: always()
