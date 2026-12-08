@@ -241,6 +241,11 @@ button:focus-visible {
   object-fit: cover;
 }
 
+.hero video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
 .hero.is-narrow video {
   width: 133.334%;
   object-position: 37.5% 50%;
