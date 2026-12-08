@@ -4,9 +4,8 @@
 
 ## ZIMBA
 
-ZIMBA navigates on a camera and a few range sensors. Point at a destination and it flies there on
-its own, indoors and through narrow spaces. No training required: a first-time pilot who struggles
-to fly by hand flies with ease when ZIMBA does the work.
+Fly with one finger. Point where you want to go and ZIMBA handles the flying. No training required.
+With ZIMBA, even someone who has never touched a drone can fly quickly and safely.
 
 ## Contact
 
