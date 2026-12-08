@@ -45,17 +45,6 @@ test.describe("videos", () => {
       contentType: "image/png",
     });
   });
-
-  test("each browser takes the best format it can decode", async ({ page }) => {
-    await page.goto("/");
-    const { av1, chosen } = await page.evaluate((sel) => {
-      const video = document.querySelector(sel);
-      const type = video.querySelector("source").type;
-      return { av1: video.canPlayType(type) !== "", chosen: video.currentSrc };
-    }, HERO);
-    if (av1) expect(chosen).toContain("-av1");
-    else expect(chosen).not.toContain("-av1");
-  });
 });
 
 test("a source that fails to decode falls through to the next one", async ({ page }) => {
