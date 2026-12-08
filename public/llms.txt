@@ -1,6 +1,6 @@
 # GDM Robotics
 
-> We are building a new foundation for robotic autonomy.
+> GDM Robotics develops technologies for autonomy and collective intelligence. Our vision is to enable robots to understand objectives, make decisions, and execute missions collaboratively without human intervention.
 
 ## ZIMBA
 
