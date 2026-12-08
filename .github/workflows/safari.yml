@@ -1,0 +1,51 @@
+name: Safari
+
+on:
+  workflow_call:
+    inputs:
+      runner:
+        type: string
+        required: true
+      simulator:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  safari:
+    name: Safari (${{ inputs.runner }})
+    runs-on: ${{ inputs.runner }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install webkit
+      - name: Playwright WebKit (Apple media stack)
+        run: npx playwright test --project=webkit --project=iphone
+      - name: Serve the production build
+        if: ${{ !cancelled() }}
+        run: |
+          npm run build
+          npx vite preview --host 127.0.0.1 --port 4173 --strictPort &
+          npx --yes wait-on@8 --timeout 60000 http://127.0.0.1:4173
+      - name: Real Safari
+        if: ${{ !cancelled() }}
+        run: |
+          sudo safaridriver --enable
+          node tests/safari.mjs
+      - name: Mobile Safari in the iOS Simulator
+        if: ${{ !cancelled() && inputs.simulator }}
+        run: bash tests/ios-simulator.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: safari-${{ inputs.runner }}
+          path: |
+            playwright-report
+            test-results
+          retention-days: 14
