@@ -40,23 +40,10 @@ test("comparison video plays in view, both pause out of view", async ({ page }) 
   await expectPlaying(page, HERO);
 });
 
-test("the button pauses the hero and the pause holds across scrolling", async ({ page }) => {
+test("no play/pause button where autoplay works", async ({ page }) => {
   await page.goto("/");
-  const toggle = page.locator(HERO_TOGGLE);
   await expectPlaying(page, HERO);
-  await expect(toggle).toHaveAttribute("aria-label", "Pause video");
-
-  await toggle.click();
-  await expect(page.locator(HERO)).toHaveJSProperty("paused", true);
-  await expect(toggle).toHaveAttribute("aria-label", "Play video");
-
-  await page.locator(SIMULATION).scrollIntoViewIfNeeded();
-  await page.locator(HERO).scrollIntoViewIfNeeded();
-  await page.waitForTimeout(500);
-  await expect(page.locator(HERO)).toHaveJSProperty("paused", true);
-
-  await toggle.click();
-  await expectPlaying(page, HERO);
+  await expect(page.locator(".video-toggle")).toHaveCount(0);
 });
 
 test("refused autoplay: the button starts the hero, the comparison follows", async ({ page }) => {
@@ -74,6 +61,12 @@ test("refused autoplay: the button starts the hero, the comparison follows", asy
   await expect(page.locator(HERO)).toHaveJSProperty("paused", true);
   await expect(page.locator(HERO_TOGGLE)).toHaveAttribute("aria-label", "Play video");
 
+  await page.locator(HERO_TOGGLE).click();
+  await expectPlaying(page, HERO);
+  await expect(page.locator(HERO_TOGGLE)).toHaveAttribute("aria-label", "Pause video");
+
+  await page.locator(HERO_TOGGLE).click();
+  await expect(page.locator(HERO)).toHaveJSProperty("paused", true);
   await page.locator(HERO_TOGGLE).click();
   await expectPlaying(page, HERO);
 

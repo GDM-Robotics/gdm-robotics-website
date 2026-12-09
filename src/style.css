@@ -252,7 +252,7 @@ button:focus-visible {
     object-position 600ms ease;
 }
 
-/* Play/pause, added to each video by main.js */
+/* Play/pause, added by main.js only when the browser refuses to play a video */
 .video-toggle {
   z-index: 2;
   display: grid;

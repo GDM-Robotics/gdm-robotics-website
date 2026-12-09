@@ -96,29 +96,40 @@ function initRightHalf(video) {
 
 const GESTURES = ["pointerdown", "touchend", "keydown"];
 
-// Plays the video while it is on screen, with a play/pause button. Where the browser refuses
-// (Safari in Low Power Mode blocks even muted video until the visitor taps, clicks or presses a
-// key), it retries on the first gesture. The video carries no autoplay attribute: with one, Safari
-// draws its own play button, which the hero's shade makes unreachable.
+// Plays the video while it is on screen. Where the browser refuses (Safari in Low Power Mode
+// blocks even muted video until the visitor taps, clicks or presses a key), it adds a play/pause
+// button and retries on the first gesture. The video carries no autoplay attribute: with one,
+// Safari draws its own play button, which the hero's shade makes unreachable.
 function initVideo(video, threshold) {
   let visible = false;
   let userPaused = false;
-
-  const toggle = document.createElement("button");
-  toggle.type = "button";
-  toggle.className = "video-toggle";
-  toggle.innerHTML = `
-    <svg class="icon-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-      <path d="M4 2h3v12H4zM9 2h3v12H9z" />
-    </svg>
-    <svg class="icon-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-      <path d="M4 2l10 6-10 6z" />
-    </svg>`;
-  video.after(toggle);
+  let toggle = null;
 
   const sync = () => {
     toggle.classList.toggle("is-paused", video.paused);
     toggle.setAttribute("aria-label", video.paused ? "Play video" : "Pause video");
+  };
+
+  const addToggle = () => {
+    toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "video-toggle";
+    toggle.innerHTML = `
+      <svg class="icon-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d="M4 2h3v12H4zM9 2h3v12H9z" />
+      </svg>
+      <svg class="icon-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d="M4 2l10 6-10 6z" />
+      </svg>`;
+    toggle.addEventListener("click", () => {
+      userPaused = !video.paused;
+      if (userPaused) video.pause();
+      else video.play().catch(() => {});
+    });
+    video.addEventListener("play", sync);
+    video.addEventListener("pause", sync);
+    sync();
+    video.after(toggle);
   };
 
   const onGesture = (event) => {
@@ -132,20 +143,12 @@ function initVideo(video, threshold) {
     if (userPaused || !visible) return;
     video.play().catch((error) => {
       if (error.name !== "NotAllowedError") return;
+      if (!toggle) addToggle();
       GESTURES.forEach((type) =>
         document.addEventListener(type, onGesture, { capture: true, passive: true }),
       );
     });
   };
-
-  toggle.addEventListener("click", () => {
-    userPaused = !video.paused;
-    if (userPaused) video.pause();
-    else video.play().catch(() => {});
-  });
-  video.addEventListener("play", sync);
-  video.addEventListener("pause", sync);
-  sync();
 
   // A browser can accept a source and then fail to decode it (WebKit offering AV1 without a
   // decoder): drop that source and play the next one.
