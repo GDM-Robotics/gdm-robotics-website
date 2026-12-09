@@ -3,7 +3,6 @@ name: Test
 on:
   push:
     branches-ignore: [main]
-  pull_request:
   workflow_call:
   workflow_dispatch:
 
@@ -32,6 +31,27 @@ jobs:
           retention-days: 14
 
   safari:
-    uses: ./.github/workflows/safari.yml
-    with:
-      runner: macos-15-intel
+    name: Safari (macOS)
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Serve the production build
+        run: |
+          npm run build
+          npx vite preview --host 127.0.0.1 --port 4173 --strictPort &
+          curl --silent --fail --retry 30 --retry-connrefused --retry-delay 1 -o /dev/null http://127.0.0.1:4173
+      - name: Real Safari
+        run: |
+          sudo safaridriver --enable
+          node tests/safari.mjs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: safari
+          path: test-results/safari
+          retention-days: 14

@@ -241,11 +241,6 @@ button:focus-visible {
   object-fit: cover;
 }
 
-.hero video::-webkit-media-controls-start-playback-button {
-  display: none !important;
-  -webkit-appearance: none;
-}
-
 .hero.is-narrow video {
   width: 133.334%;
   object-position: 37.5% 50%;
@@ -255,6 +250,44 @@ button:focus-visible {
   transition:
     width 600ms ease,
     object-position 600ms ease;
+}
+
+/* Play/pause, added to each video by main.js */
+.video-toggle {
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(16, 18, 22, 0.35);
+  color: #fff;
+  cursor: pointer;
+}
+
+.video-toggle:hover {
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.video-toggle svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.video-toggle .icon-play,
+.video-toggle.is-paused .icon-pause {
+  display: none;
+}
+
+.video-toggle.is-paused .icon-play {
+  display: block;
+}
+
+.hero .video-toggle {
+  position: absolute;
+  right: var(--gutter);
+  bottom: min(clamp(2.5rem, 6vw, 4.5rem), 8svh);
 }
 
 .hero-shade {
@@ -346,6 +379,13 @@ button:focus-visible {
   background: #000;
 }
 
+.comparison .video-toggle {
+  grid-area: video;
+  align-self: end;
+  justify-self: end;
+  margin: 0.75rem;
+}
+
 .comparison canvas {
   grid-area: right-half;
   display: none;
@@ -367,6 +407,10 @@ button:focus-visible {
     object-fit: cover;
     object-position: 0 50%;
     margin-bottom: 0.75rem;
+  }
+
+  .comparison .video-toggle {
+    margin-bottom: 1.5rem;
   }
 
   .comparison canvas {

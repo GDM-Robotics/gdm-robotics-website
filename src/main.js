@@ -28,6 +28,9 @@ function initHero() {
   requestAnimationFrame(() => {
     requestAnimationFrame(() => hero.classList.add("is-ready"));
   });
+
+  const video = hero.querySelector("video");
+  if (video) initVideo(video, 0);
 }
 
 // Scroll to in-page targets without adding a #hash to the URL.
@@ -55,18 +58,7 @@ function initSimulation() {
   const video = document.getElementById("simulation-video");
   if (!video) return;
 
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) {
-        video.play().catch(() => {});
-      } else {
-        video.pause();
-      }
-    },
-    { threshold: VISIBLE_THRESHOLD },
-  );
-
-  observer.observe(video);
+  initVideo(video, VISIBLE_THRESHOLD);
   initRightHalf(video);
 }
 
@@ -102,24 +94,81 @@ function initRightHalf(video) {
   if ("requestVideoFrameCallback" in video) video.requestVideoFrameCallback(onFrame);
 }
 
-// A browser can accept a source and then fail to decode it (WebKit offering AV1 without a
-// decoder); drop the failed source so the next one plays.
-function initSourceFallback() {
-  document.querySelectorAll("video").forEach((video) => {
-    const fallBack = () => {
-      const failed = [...video.querySelectorAll("source")].find((s) => s.src === video.currentSrc);
-      if (!failed?.nextElementSibling) return;
-      const resume = video.autoplay || !video.paused;
-      failed.remove();
-      video.load();
-      if (resume) video.play().catch(() => {});
-    };
-    video.addEventListener("error", fallBack);
-    if (video.error) fallBack();
+const GESTURES = ["pointerdown", "touchend", "keydown"];
+
+// Plays the video while it is on screen, with a play/pause button. Where the browser refuses
+// (Safari in Low Power Mode blocks even muted video until the visitor taps, clicks or presses a
+// key), it retries on the first gesture. The video carries no autoplay attribute: with one, Safari
+// draws its own play button, which the hero's shade makes unreachable.
+function initVideo(video, threshold) {
+  let visible = false;
+  let userPaused = false;
+
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "video-toggle";
+  toggle.innerHTML = `
+    <svg class="icon-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M4 2h3v12H4zM9 2h3v12H9z" />
+    </svg>
+    <svg class="icon-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M4 2l10 6-10 6z" />
+    </svg>`;
+  video.after(toggle);
+
+  const sync = () => {
+    toggle.classList.toggle("is-paused", video.paused);
+    toggle.setAttribute("aria-label", video.paused ? "Play video" : "Pause video");
+  };
+
+  const onGesture = (event) => {
+    // The button handles its own click; playing here too would play then pause at once.
+    if (event.target.closest?.(".video-toggle")) return;
+    GESTURES.forEach((type) => document.removeEventListener(type, onGesture, true));
+    play();
+  };
+
+  const play = () => {
+    if (userPaused || !visible) return;
+    video.play().catch((error) => {
+      if (error.name !== "NotAllowedError") return;
+      GESTURES.forEach((type) =>
+        document.addEventListener(type, onGesture, { capture: true, passive: true }),
+      );
+    });
+  };
+
+  toggle.addEventListener("click", () => {
+    userPaused = !video.paused;
+    if (userPaused) video.pause();
+    else video.play().catch(() => {});
   });
+  video.addEventListener("play", sync);
+  video.addEventListener("pause", sync);
+  sync();
+
+  // A browser can accept a source and then fail to decode it (WebKit offering AV1 without a
+  // decoder): drop that source and play the next one.
+  const fallBack = () => {
+    const failed = [...video.querySelectorAll("source")].find((s) => s.src === video.currentSrc);
+    if (!failed?.nextElementSibling) return;
+    failed.remove();
+    video.load();
+    play();
+  };
+  video.addEventListener("error", fallBack);
+  if (video.error) fallBack();
+
+  new IntersectionObserver(
+    ([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= threshold;
+      if (visible) play();
+      else video.pause();
+    },
+    { threshold },
+  ).observe(video);
 }
 
-initSourceFallback();
 initHeader();
 initHero();
 initScrollLinks();
