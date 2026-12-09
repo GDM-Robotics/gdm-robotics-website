@@ -18,11 +18,11 @@ export default defineConfig({
     reuseExistingServer: false,
     timeout: 120_000,
   },
+  // WebKit is tested in real Safari (tests/safari.mjs): Playwright's Linux WebKit decodes
+  // through GStreamer and stalls on resume, which no visitor's Safari does.
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
     { name: "firefox", use: { ...devices["Desktop Firefox"] } },
-    { name: "webkit", use: { ...devices["Desktop Safari"] } },
-    { name: "iphone", use: { ...devices["iPhone 15"] } },
     { name: "android", use: { ...devices["Pixel 7"] } },
   ],
 });

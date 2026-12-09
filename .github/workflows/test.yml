@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   browsers:
-    name: Chromium, Firefox, WebKit (Linux)
+    name: Chromium, Firefox, Android (Linux)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -21,7 +21,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run format:check
-      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npx playwright install --with-deps chromium firefox
       - run: npx playwright test
       - uses: actions/upload-artifact@v7
         if: always()
