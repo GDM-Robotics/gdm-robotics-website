@@ -1,5 +1,4 @@
 const HIDE_AFTER_PX = 80;
-const VIDEO_ASPECT = 16 / 9;
 const VISIBLE_THRESHOLD = 0.4;
 
 function initHeader() {
@@ -17,17 +16,6 @@ function initHeader() {
 function initHero() {
   const hero = document.querySelector(".hero");
   if (!hero) return;
-
-  const fit = () => {
-    hero.classList.toggle("is-narrow", hero.offsetWidth / hero.offsetHeight < VIDEO_ASPECT);
-  };
-
-  fit();
-  new ResizeObserver(fit).observe(hero);
-
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => hero.classList.add("is-ready"));
-  });
 
   const video = hero.querySelector("video");
   if (video) initVideo(video, 0);

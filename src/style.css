@@ -241,15 +241,19 @@ button:focus-visible {
   object-fit: cover;
 }
 
-.hero.is-narrow video {
-  width: 133.334%;
-  object-position: 37.5% 50%;
-}
-
-.hero.is-ready video {
+.hero video {
+  object-position: 100% 50%;
   transition:
     width 600ms ease,
     object-position 600ms ease;
+}
+
+/* Below 4:3 the camera and transmitter panels (the right quarter) no longer fit beside a useful main view */
+@media not all and (min-aspect-ratio: 4/3) {
+  .hero video {
+    width: 133.334%;
+    object-position: 37.5% 50%;
+  }
 }
 
 /* Play/pause, added by main.js only when the browser refuses to play a video */
@@ -315,8 +319,15 @@ button:focus-visible {
   max-width: 45rem;
 }
 
+/* Where the panels show, keep the copy left of them: the panels are a quarter of the drawn video */
+@media (min-aspect-ratio: 4/3) {
+  .hero-stack {
+    max-width: min(45rem, 100% + var(--gutter) - max(25vw, 100svh * 4 / 9) - 2rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .hero.is-ready video {
+  .hero video {
     transition: none;
   }
 }
