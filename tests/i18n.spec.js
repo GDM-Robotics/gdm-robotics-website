@@ -68,7 +68,7 @@ for (const [lang, other] of [
     page,
   }) => {
     await page.goto(t.home);
-    const switcher = page.getByRole("group", { name: t.header.language });
+    const switcher = page.locator(".site-header").getByRole("group", { name: t.header.language });
     await expect(switcher).toHaveText(/^\s*EN\s*TR\s*$/);
     await expect(switcher.locator("[aria-current]")).toHaveText(lang.toUpperCase());
     const link = switcher.locator("a");
@@ -175,4 +175,25 @@ for (const width of [360, 820, 1470]) {
     }
     expect(boxes.tr).toEqual(boxes.en);
   });
+}
+
+for (const width of [320, 360, 390, 430]) {
+  for (const t of Object.values(strings)) {
+    test(`${t.lang} at ${width} px: header fits, language switch sits beside Contact`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(t.home);
+      await page.evaluate(() => document.fonts.ready);
+      const box = (selector) =>
+        page.evaluate((s) => document.querySelector(s).getBoundingClientRect().toJSON(), selector);
+      const logo = await box(".nav-logo");
+      const lang = await box(".nav-lang");
+      const contact = await box(".nav-actions .btn");
+      const gutter = await box(".nav");
+      expect(contact.right).toBeLessThanOrEqual(gutter.right + 0.5);
+      expect(contact.left - lang.right).toBeLessThanOrEqual(8);
+      expect(lang.left).toBeGreaterThan(logo.right);
+    });
+  }
 }

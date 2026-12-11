@@ -255,6 +255,42 @@ button:focus-visible {
   .nav-logo img {
     height: 1.125rem;
   }
+
+  .nav-actions {
+    gap: 0.25rem;
+  }
+
+  .nav-lang a,
+  .nav-lang [aria-current] {
+    min-width: 2.25rem;
+  }
+
+  .nav-actions .btn-ghost {
+    min-width: 6rem;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    font-size: 0.9375rem;
+  }
+}
+
+@media (max-width: 22.4em) {
+  .nav {
+    gap: 0.5rem;
+  }
+
+  .nav-logo img {
+    height: 1rem;
+  }
+
+  .nav-lang a,
+  .nav-lang [aria-current] {
+    min-width: 2rem;
+  }
+
+  .nav-actions .btn-ghost {
+    min-width: 5.25rem;
+    padding: 0 0.75rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

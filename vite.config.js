@@ -11,6 +11,7 @@ const site = {
   email: "info@gdmrobotics.com",
   social: {
     linkedin: "https://www.linkedin.com/company/gdm-robotics/",
+    youtube: "https://www.youtube.com/@GDMRobotics",
     instagram: "https://www.instagram.com/gdmrobotics/",
     x: "https://x.com/gdmrobotics",
   },
