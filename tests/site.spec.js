@@ -27,3 +27,22 @@ for (const path of ["/", "/tr/"]) {
     expect(organization.sameAs).toEqual(Object.values(PROFILES));
   });
 }
+
+test("link preview image is 1200x630 on pure black", async ({ page, request }) => {
+  await page.goto("/");
+  const url = await page.locator('meta[property="og:image"]').getAttribute("content");
+  const response = await request.get(new URL(url).pathname);
+  expect(response.ok()).toBe(true);
+  const png = await response.body();
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+  const corner = await page.evaluate(async (path) => {
+    const image = new Image();
+    image.src = path;
+    await image.decode();
+    const canvas = new OffscreenCanvas(image.width, image.height);
+    const context = canvas.getContext("2d");
+    context.drawImage(image, 0, 0);
+    return [...context.getImageData(0, 0, 1, 1).data];
+  }, new URL(url).pathname);
+  expect(corner).toEqual([0, 0, 0, 255]);
+});
