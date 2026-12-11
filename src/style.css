@@ -194,7 +194,50 @@ button:focus-visible {
   height: 1.375rem;
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.nav-lang {
+  display: flex;
+  align-items: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.nav-lang a,
+.nav-lang [aria-current] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+.nav-lang-sep {
+  width: 1px;
+  height: 0.875rem;
+  background: #555c66;
+}
+
+.nav-lang [aria-current] {
+  color: #e6e9ed;
+}
+
+.nav-lang a {
+  color: #7d8590;
+}
+
+.nav-lang a:hover {
+  color: #e6e9ed;
+}
+
 .nav-actions .btn-ghost {
+  justify-content: center;
+  min-width: 7rem;
   border-color: #555c66;
   color: #e6e9ed;
 }
@@ -550,6 +593,8 @@ button:focus-visible {
   gap: min(2rem, 5svh);
 }
 
-.not-found .btn {
-  align-self: flex-start;
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }

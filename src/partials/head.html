@@ -4,14 +4,19 @@
 {{#if noindex}}
 <meta name="robots" content="noindex" />
 {{else}}
-<meta name="description" content="{{site.description}}" />
+<meta name="description" content="{{t.description}}" />
 <link rel="canonical" href="{{site.url}}{{path}}" />
+{{#each alternates}}
+<link rel="alternate" hreflang="{{this.hreflang}}" href="{{@root.site.url}}{{this.href}}" />
+{{/each}}
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="{{site.name}}" />
 <meta property="og:url" content="{{site.url}}{{path}}" />
+<meta property="og:locale" content="{{t.locale}}" />
+<meta property="og:locale:alternate" content="{{other.locale}}" />
 <meta property="og:title" content="{{#if title}}{{title}} | {{/if}}{{site.name}}" />
-<meta property="og:description" content="{{site.description}}" />
+<meta property="og:description" content="{{t.description}}" />
 <meta property="og:image" content="{{site.url}}/images/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -30,5 +35,14 @@
   href="/node_modules/@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2"
   crossorigin
 />
+{{#if extendedLatin}}
+<link
+  rel="preload"
+  as="font"
+  type="font/woff2"
+  href="/node_modules/@fontsource-variable/archivo/files/archivo-latin-ext-wght-normal.woff2"
+  crossorigin
+/>
+{{/if}}
 <link rel="stylesheet" href="/src/style.css" />
 <script type="module" src="/src/main.js"></script>

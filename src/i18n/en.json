@@ -1,0 +1,46 @@
+{
+  "lang": "en",
+  "locale": "en_US",
+  "home": "/",
+  "name": "English",
+  "description": "Building robots that understand objectives, make decisions and execute missions together.",
+  "header": {
+    "homeLabel": "GDM Robotics home",
+    "language": "Language",
+    "contact": "Contact"
+  },
+  "hero": {
+    "titleLine1": "Meet",
+    "titleLine2": "ZIMBA",
+    "lede": "Fly with one finger. Point where you want to go and ZIMBA handles the flying.",
+    "explore": "Explore"
+  },
+  "simulation": {
+    "title": "No training required.",
+    "lede": "With ZIMBA, even someone who has never touched a drone can fly quickly and safely.",
+    "labelLeft": "Untrained operator, manual",
+    "labelRight": "Same operator, with ZIMBA",
+    "videoLabel": "Side by side: an untrained operator flying by hand on the left, and the same operator flying with ZIMBA on the right. ZIMBA reaches the destination in 15 seconds with no crashes; flying by hand, the operator crashes eight times and is still stuck after 35 seconds.",
+    "videoAv1": "/src/assets/simulation-av1.mp4",
+    "videoH264": "/src/assets/simulation.mp4",
+    "poster": "/src/assets/simulation-poster.webp"
+  },
+  "contact": {
+    "title": "Get in touch.",
+    "lede": "Partnerships, field trials and press. Write to us and we will get back to you.",
+    "reachUs": "Reach us at"
+  },
+  "video": {
+    "play": "Play video",
+    "pause": "Pause video"
+  },
+  "footer": {
+    "social": "Social media"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "heading": "Page not found.",
+    "lede": "The page you are looking for does not exist or has moved.",
+    "back": "Back to home"
+  }
+}

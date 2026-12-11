@@ -1,10 +1,20 @@
 <header class="site-header">
   <div class="nav">
-    <a href="/" class="nav-logo" aria-label="{{site.name}} home">
+    <a href="{{t.home}}" class="nav-logo" aria-label="{{t.header.homeLabel}}">
       <img src="/src/assets/gdm-lockup-white.svg" alt="{{site.name}}" width="2400" height="347" />
     </a>
     <div class="nav-actions">
-      <a href="{{contactHref}}" class="btn btn-ghost">Contact</a>
+      <div class="nav-lang" role="group" aria-label="{{t.header.language}}">
+        {{#each languages}} {{#unless @first}}<span class="nav-lang-sep" aria-hidden="true"></span
+        >{{/unless}} {{#if this.current}}
+        <span aria-current="true" lang="{{this.lang}}" title="{{this.name}}">{{this.code}}</span>
+        {{else}}
+        <a href="{{this.home}}" hreflang="{{this.lang}}" lang="{{this.lang}}" title="{{this.name}}"
+          >{{this.code}}</a
+        >
+        {{/if}} {{/each}}
+      </div>
+      <a href="{{contactHref}}" class="btn btn-ghost">{{t.header.contact}}</a>
     </div>
   </div>
 </header>

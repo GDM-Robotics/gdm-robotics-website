@@ -6,6 +6,7 @@ import { playbackScript } from "./playback.js";
 
 const BASE_URL = process.env.BASE_URL ?? "http://127.0.0.1:4173";
 const OUT = "test-results/safari";
+const PAGES = ["/", "/tr/"];
 const SIZES = [
   { name: "desktop", width: 1440, height: 900, panels: true },
   { name: "narrow", width: 600, height: 900, panels: false },
@@ -40,28 +41,27 @@ try {
   const caps = await driver.getCapabilities();
   console.log(`Safari ${caps.get("browserVersion")} on ${caps.get("platformName")}`);
 
-  for (const size of SIZES) {
+  for (const [path, size] of PAGES.flatMap((p) => SIZES.map((s) => [p, s]))) {
     await driver.manage().window().setRect({ x: 0, y: 0, width: size.width, height: size.height });
-    await driver.get(`${BASE_URL}/`);
+    await driver.get(`${BASE_URL}${path}`);
+    const name = `${path === "/" ? "en" : path.replaceAll("/", "")}-${size.name}`;
 
     const hero = await playback(driver, ".hero video");
-    console.log(`[${size.name}] hero: ${hero.error ?? "playing"} (${hero.source})`);
-    if (hero.error) failures.push(`${size.name} hero: ${hero.error}`);
-    if (!(await covers(driver))) failures.push(`${size.name} hero video does not cover the hero`);
+    console.log(`[${name}] hero: ${hero.error ?? "playing"} (${hero.source})`);
+    if (hero.error) failures.push(`${name} hero: ${hero.error}`);
+    if (!(await covers(driver))) failures.push(`${name} hero video does not cover the hero`);
     if ((await showsPanels(driver)) !== size.panels) {
-      failures.push(`${size.name} hero side panels should be ${size.panels ? "shown" : "hidden"}`);
+      failures.push(`${name} hero side panels should be ${size.panels ? "shown" : "hidden"}`);
     }
-    writeFileSync(`${OUT}/${size.name}-hero.png`, await driver.takeScreenshot(), "base64");
+    writeFileSync(`${OUT}/${name}-hero.png`, await driver.takeScreenshot(), "base64");
 
     await driver.executeScript(
       'document.getElementById("simulation-video").scrollIntoView({ block: "center" });',
     );
     const comparison = await playback(driver, "#simulation-video");
-    console.log(
-      `[${size.name}] comparison: ${comparison.error ?? "playing"} (${comparison.source})`,
-    );
-    if (comparison.error) failures.push(`${size.name} comparison: ${comparison.error}`);
-    writeFileSync(`${OUT}/${size.name}-comparison.png`, await driver.takeScreenshot(), "base64");
+    console.log(`[${name}] comparison: ${comparison.error ?? "playing"} (${comparison.source})`);
+    if (comparison.error) failures.push(`${name} comparison: ${comparison.error}`);
+    writeFileSync(`${OUT}/${name}-comparison.png`, await driver.takeScreenshot(), "base64");
   }
 } finally {
   await driver.quit();

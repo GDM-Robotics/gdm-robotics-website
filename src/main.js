@@ -21,14 +21,15 @@ function initHero() {
   if (video) initVideo(video, 0);
 }
 
-// Scroll to in-page targets without adding a #hash to the URL.
+// Scroll to in-page targets without adding a #hash to the URL. A link to the page itself (the
+// logo) scrolls to the top.
 function initScrollLinks() {
-  document.querySelectorAll('a[href="/"], a[href^="#"]').forEach((link) => {
+  document.querySelectorAll('a[href^="/"], a[href^="#"]').forEach((link) => {
     link.addEventListener("click", (event) => {
       const href = link.getAttribute("href");
 
-      if (href === "/") {
-        if (window.location.pathname !== "/") return;
+      if (href.startsWith("/")) {
+        if (href !== window.location.pathname) return;
         event.preventDefault();
         window.scrollTo({ top: 0 });
         return;
@@ -95,7 +96,8 @@ function initVideo(video, threshold) {
 
   const sync = () => {
     toggle.classList.toggle("is-paused", video.paused);
-    toggle.setAttribute("aria-label", video.paused ? "Play video" : "Pause video");
+    const { labelPlay, labelPause } = document.body.dataset;
+    toggle.setAttribute("aria-label", video.paused ? labelPlay : labelPause);
   };
 
   const addToggle = () => {

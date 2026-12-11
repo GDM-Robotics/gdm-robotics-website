@@ -35,21 +35,25 @@ for (const { name, width, height, panels } of [
   { name: "landscape phone", width: 844, height: 390, panels: true },
   { name: "portrait phone", width: 390, height: 844, panels: false },
 ]) {
-  test(`hero side panels ${panels ? "shown" : "hidden"} on a ${name}`, async ({ page }) => {
-    await page.setViewportSize({ width, height });
-    await page.goto("/");
-    const hero = await page.locator(".hero").boundingBox();
-    const video = await page.locator(HERO).boundingBox();
-    if (panels) {
-      expect(video.width).toBeCloseTo(hero.width, 0);
-      await expect(page.locator(HERO)).toHaveCSS("object-position", "100% 50%");
-      const drawn = Math.max(hero.width, (hero.height * 16) / 9);
-      const copy = await page.locator(".hero-stack").boundingBox();
-      expect(copy.x + copy.width).toBeLessThan(hero.x + hero.width - drawn / 4);
-    } else {
-      expect(video.width).toBeGreaterThan(hero.width * 1.3);
-    }
-  });
+  for (const path of ["/", "/tr/"]) {
+    test(`${path}: hero side panels ${panels ? "shown" : "hidden"} on a ${name}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto(path);
+      const hero = await page.locator(".hero").boundingBox();
+      const video = await page.locator(HERO).boundingBox();
+      if (panels) {
+        expect(video.width).toBeCloseTo(hero.width, 0);
+        await expect(page.locator(HERO)).toHaveCSS("object-position", "100% 50%");
+        const drawn = Math.max(hero.width, (hero.height * 16) / 9);
+        const copy = await page.locator(".hero-stack").boundingBox();
+        expect(copy.x + copy.width).toBeLessThan(hero.x + hero.width - drawn / 4);
+      } else {
+        expect(video.width).toBeGreaterThan(hero.width * 1.3);
+      }
+    });
+  }
 }
 
 test("comparison video plays in view, both pause out of view", async ({ page }) => {

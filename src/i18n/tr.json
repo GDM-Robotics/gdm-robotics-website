@@ -1,0 +1,46 @@
+{
+  "lang": "tr",
+  "locale": "tr_TR",
+  "home": "/tr/",
+  "name": "Türkçe",
+  "description": "Hedefleri anlayan, karar veren ve görevleri birlikte yürüten robotlar geliştiriyoruz.",
+  "header": {
+    "homeLabel": "GDM Robotics ana sayfa",
+    "language": "Dil",
+    "contact": "İletişim"
+  },
+  "hero": {
+    "titleLine1": "Karşınızda",
+    "titleLine2": "ZIMBA",
+    "lede": "Tek parmağınızla yön verin, dilediğiniz yere uçun.",
+    "explore": "Keşfedin"
+  },
+  "simulation": {
+    "title": "Herkes uçurabilir.",
+    "lede": "Daha önce hiç drone kullanmamış olsanız bile ZIMBA ile kolayca ve güvenle uçabilirsiniz.",
+    "labelLeft": "Deneyimsiz operatör · Manuel uçuş",
+    "labelRight": "Aynı operatör · ZIMBA ile uçuş",
+    "videoLabel": "Solda manuel kontrol, sağda ZIMBA ile uçuş. Aynı operatör, ZIMBA ile hiçbir yere çarpmadan 15 saniyede hedefe ulaşıyor. Manuel kontrolde ise sekiz kez çarpıyor ve 35 saniye sonunda hâlâ hedefe ulaşamıyor.",
+    "videoAv1": "/src/assets/simulation-tr-av1.mp4",
+    "videoH264": "/src/assets/simulation-tr.mp4",
+    "poster": "/src/assets/simulation-tr-poster.webp"
+  },
+  "contact": {
+    "title": "Bize ulaşın.",
+    "lede": "İş birlikleri, saha testleri ve basın talepleriniz için bize ulaşın.",
+    "reachUs": "E-posta adresimiz"
+  },
+  "video": {
+    "play": "Videoyu oynat",
+    "pause": "Videoyu duraklat"
+  },
+  "footer": {
+    "social": "Sosyal medya"
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "heading": "Sayfa bulunamadı.",
+    "lede": "Aradığınız sayfa yok ya da taşındı.",
+    "back": "Ana sayfaya dön"
+  }
+}

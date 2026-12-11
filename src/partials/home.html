@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="{{t.lang}}">
+  <head>
+    {{> head}}
+
+    <link rel="preload" as="image" href="/src/assets/shelter-poster.webp" fetchpriority="high" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "{{site.url}}/#organization",
+            "name": "{{site.name}}",
+            "url": "{{site.url}}/",
+            "logo": "{{site.url}}/apple-touch-icon.png",
+            "description": "{{t.description}}",
+            "email": "{{site.email}}",
+            "sameAs": ["{{site.social.linkedin}}", "{{site.social.instagram}}", "{{site.social.x}}"]
+          },
+          {
+            "@type": "WebSite",
+            "name": "{{site.name}}",
+            "url": "{{site.url}}/",
+            "inLanguage": ["en", "tr"],
+            "publisher": { "@id": "{{site.url}}/#organization" }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body data-label-play="{{t.video.play}}" data-label-pause="{{t.video.pause}}">
+    {{> header contactHref="#contact"}}
+
+    <main>
+      <section id="home" class="hero dark">
+        <video
+          muted
+          loop
+          playsinline
+          disablepictureinpicture
+          preload="auto"
+          poster="/src/assets/shelter-poster.webp"
+          aria-hidden="true"
+        >
+          <source src="/src/assets/shelter-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"' />
+          <source src="/src/assets/shelter.mp4" type='video/mp4; codecs="avc1.640028"' />
+        </video>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <div class="wrap">
+            <div class="hero-stack">
+              <h1 class="display">{{t.hero.titleLine1}}<br />{{t.hero.titleLine2}}</h1>
+              <p class="lede">{{t.hero.lede}}</p>
+              <div><a href="#simulation" class="btn btn-ghost">{{t.hero.explore}}</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="simulation" class="simulation">
+        <div class="wrap">
+          <div class="simulation-head">
+            <h2 class="statement">{{t.simulation.title}}</h2>
+            <p class="lede">{{t.simulation.lede}}</p>
+          </div>
+          <figure class="comparison">
+            <span class="comparison-label comparison-label-left label"
+              >{{t.simulation.labelLeft}}</span
+            >
+            <video
+              id="simulation-video"
+              muted
+              loop
+              playsinline
+              disablepictureinpicture
+              preload="none"
+              poster="{{t.simulation.poster}}"
+              aria-label="{{t.simulation.videoLabel}}"
+            >
+              <source src="{{t.simulation.videoAv1}}" type='video/mp4; codecs="av01.0.05M.08"' />
+              <source src="{{t.simulation.videoH264}}" type='video/mp4; codecs="avc1.640028"' />
+            </video>
+            <span class="comparison-label comparison-label-right label"
+              >{{t.simulation.labelRight}}</span
+            >
+            <canvas id="simulation-right-half" width="960" height="540" aria-hidden="true"></canvas>
+          </figure>
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+        <div class="wrap">
+          <div class="contact-main">
+            <h2 class="statement">{{t.contact.title}}</h2>
+            <p class="lede">{{t.contact.lede}}</p>
+          </div>
+          <div class="contact-row">
+            <span class="label">{{t.contact.reachUs}}</span>
+            <a href="mailto:{{site.email}}" class="contact-email">{{site.email}}</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    {{> footer}}
+  </body>
+</html>
