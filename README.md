@@ -14,3 +14,6 @@ English is served at `/`, Turkish at `/tr/`. All page text lives in `src/i18n/en
 `src/i18n/tr.json` (same keys in both); the page itself is `src/partials/home.html`.
 The comparison video has words burned in, so each language has its own files, named in its JSON
 (`simulation.videoAv1`, `videoH264`, `poster`).
+
+`/social/` is the page the printed QR code opens.
+Profiles are one list, `site.social` in `vite.config.js`.

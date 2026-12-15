@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 const PROFILES = {
+  Instagram: "https://www.instagram.com/gdmrobotics/",
   LinkedIn: "https://www.linkedin.com/company/gdm-robotics/",
   YouTube: "https://www.youtube.com/@GDMRobotics",
-  Instagram: "https://www.instagram.com/gdmrobotics/",
   X: "https://x.com/gdmrobotics",
 };
 

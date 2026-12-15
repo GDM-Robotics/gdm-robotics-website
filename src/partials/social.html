@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{t.lang}}">
+  <head>
+    {{> head noindex=true}}
+  </head>
+  <body>
+    {{> header contactHref="/#contact" hideLanguages=true}}
+
+    <main>
+      <section class="page dark">
+        <div class="wrap">
+          <ul class="social-buttons">
+            {{#each site.social}}
+            <li>
+              <a href="{{this.url}}" class="btn btn-ghost"
+                >{{> (lookup this "icon")}}<span>{{this.name}}</span></a
+              >
+            </li>
+            {{/each}}
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    {{> footer dark=true}}
+  </body>
+</html>

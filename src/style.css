@@ -579,6 +579,10 @@ button:focus-visible {
   border-top: 1px solid var(--line);
 }
 
+.site-footer.dark {
+  background: #101216;
+}
+
 .site-footer .wrap {
   display: flex;
   flex-wrap: wrap;
@@ -612,18 +616,18 @@ button:focus-visible {
   height: 1.25rem;
 }
 
-/* 404 */
+/* Single-section pages (404, social): one dark section between the header and a dark footer */
 
-.not-found {
+.page {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   min-height: calc(100vh - var(--footer-height));
   min-height: calc(100svh - var(--footer-height));
   padding: min(7.5rem, 22svh) var(--gutter) min(clamp(2.5rem, 6vw, 4.5rem), 8svh);
   background: #101216;
 }
 
-.not-found .wrap {
+.page .wrap {
   display: flex;
   flex-direction: column;
   gap: min(2rem, 5svh);
@@ -633,4 +637,27 @@ button:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+}
+
+/* Social (the page the printed QR code opens) */
+
+.social-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: min(100%, 22rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-buttons .btn {
+  gap: 0.875rem;
+  width: 100%;
+}
+
+.social-buttons svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
 }

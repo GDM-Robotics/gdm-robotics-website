@@ -17,12 +17,7 @@
             "logo": "{{site.url}}/apple-touch-icon.png",
             "description": "{{t.description}}",
             "email": "{{site.email}}",
-            "sameAs": [
-              "{{site.social.linkedin}}",
-              "{{site.social.youtube}}",
-              "{{site.social.instagram}}",
-              "{{site.social.x}}"
-            ]
+            "sameAs": [{{#each site.social}}"{{this.url}}"{{#unless @last}}, {{/unless}}{{/each}}]
           },
           {
             "@type": "WebSite",

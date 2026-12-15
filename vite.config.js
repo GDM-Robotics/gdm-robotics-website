@@ -9,12 +9,18 @@ const site = {
   name: "GDM Robotics",
   url: "https://gdmrobotics.com",
   email: "info@gdmrobotics.com",
-  social: {
-    linkedin: "https://www.linkedin.com/company/gdm-robotics/",
-    youtube: "https://www.youtube.com/@GDMRobotics",
-    instagram: "https://www.instagram.com/gdmrobotics/",
-    x: "https://x.com/gdmrobotics",
-  },
+  // Profiles, in the order the footer, the social page and the Organization list them. `icon` is
+  // a partial in src/partials.
+  social: [
+    { name: "Instagram", url: "https://www.instagram.com/gdmrobotics/", icon: "icon-instagram" },
+    {
+      name: "LinkedIn",
+      url: "https://www.linkedin.com/company/gdm-robotics/",
+      icon: "icon-linkedin",
+    },
+    { name: "YouTube", url: "https://www.youtube.com/@GDMRobotics", icon: "icon-youtube" },
+    { name: "X", url: "https://x.com/gdmrobotics", icon: "icon-x" },
+  ],
 };
 
 const strings = Object.fromEntries(
@@ -25,10 +31,12 @@ const strings = Object.fromEntries(
 );
 
 // Every page and its language. A translated page lists all its versions as hreflang alternates;
-// English is the x-default. 404.html is one page for every path, so it is bilingual.
+// English is the x-default. 404.html is one page for every path, so it is bilingual. The social
+// page (the printed QR code's address) has no words to translate and is kept out of search.
 const pages = {
   "/index.html": { lang: "en", path: "/", translated: true },
   "/tr/index.html": { lang: "tr", path: "/tr/", translated: true },
+  "/social/index.html": { lang: "en", path: "/social/" },
   "/404.html": { lang: "en", path: "/404" },
 };
 

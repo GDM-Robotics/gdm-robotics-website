@@ -4,6 +4,7 @@
       <img src="/src/assets/gdm-lockup-white.svg" alt="{{site.name}}" width="2400" height="347" />
     </a>
     <div class="nav-actions">
+      {{#unless hideLanguages}}
       <div class="nav-lang" role="group" aria-label="{{t.header.language}}">
         {{#each languages}} {{#unless @first}}<span class="nav-lang-sep" aria-hidden="true"></span
         >{{/unless}} {{#if this.current}}
@@ -14,6 +15,7 @@
         >
         {{/if}} {{/each}}
       </div>
+      {{/unless}}
       <a href="{{contactHref}}" class="btn btn-ghost">{{t.header.contact}}</a>
     </div>
   </div>
