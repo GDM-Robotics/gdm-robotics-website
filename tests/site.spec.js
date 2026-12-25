@@ -4,7 +4,6 @@ const PROFILES = {
   Instagram: "https://www.instagram.com/gdmrobotics/",
   LinkedIn: "https://www.linkedin.com/company/gdm-robotics/",
   YouTube: "https://www.youtube.com/@GDMRobotics",
-  X: "https://x.com/gdmrobotics",
 };
 
 for (const path of ["/", "/tr/"]) {

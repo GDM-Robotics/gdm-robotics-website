@@ -6,7 +6,6 @@ const LINKS = [
   ["Instagram", "https://www.instagram.com/gdmrobotics/"],
   ["LinkedIn", "https://www.linkedin.com/company/gdm-robotics/"],
   ["YouTube", "https://www.youtube.com/@GDMRobotics"],
-  ["X", "https://x.com/gdmrobotics"],
 ];
 
 test("social page lists every link, kept out of search", async ({ page, request }) => {

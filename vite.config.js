@@ -19,7 +19,6 @@ const site = {
       icon: "icon-linkedin",
     },
     { name: "YouTube", url: "https://www.youtube.com/@GDMRobotics", icon: "icon-youtube" },
-    { name: "X", url: "https://x.com/gdmrobotics", icon: "icon-x" },
   ],
 };
 
